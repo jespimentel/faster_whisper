@@ -4,7 +4,7 @@
 
 ```text
 fast_whisper/
-├── midias/          # áudios de entrada (.m4a, .mp3, .wav, .ogg, .flac, .aac, .wma, .opus)
+├── midias/          # arquivos de entrada (áudio e vídeo/contêineres com áudio)
 ├── transcricoes/    # .md gerados e erros.log (se houver falha)
 ├── models/medium/   # arquivos locais do modelo (config.json, model.bin, tokenizer.json, vocabulary.txt)
 ├── .gitignore
@@ -15,14 +15,19 @@ fast_whisper/
 ## Como usar
 
 1. Coloque os arquivos do modelo em `models/medium/`.
-2. Coloque os áudios em `midias/`.
+2. Coloque os arquivos de mídia em `midias/`.
 3. Execute:
 
 ```powershell
 uv run main.py
 ```
 
-Cada áudio gera `transcricoes/<nome>.md` com *flush* por segmento. Arquivos já transcritos são pulados automaticamente, e falhas por áudio vão para `transcricoes/erros.log`.
+Cada arquivo gera `transcricoes/<nome>.md` com *flush* por segmento. Arquivos já transcritos são pulados automaticamente, e falhas por arquivo vão para `transcricoes/erros.log`.
+
+## Extensões suportadas
+
+- **Áudio:** `.aac`, `.aiff`, `.amr`, `.ape`, `.asf`, `.flac`, `.m4a`, `.m4b`, `.mp2`, `.mp3`, `.mpc`, `.oga`, `.ogg`, `.opus`, `.ra`, `.wav`, `.wave`, `.wma`, `.wv`
+- **Vídeo / contêineres com áudio:** `.avi`, `.m4v`, `.mkv`, `.mov`, `.mp4`, `.mpeg`, `.mpg`, `.ts`, `.vob`, `.webm`, `.wmv`
 
 ## Observações
 

@@ -12,7 +12,11 @@ TRANSCRICOES_DIR = BASE_DIR / "transcricoes"
 MODEL_PATH = BASE_DIR / "models" / "medium"
 LOG_ERROS = TRANSCRICOES_DIR / "erros.log"
 
-EXTENSOES_AUDIO = {".m4a", ".mp3", ".wav", ".ogg", ".flac", ".aac", ".wma", ".opus"}
+EXTENSOES_AUDIO = {
+    ".aac", ".aiff", ".amr", ".ape", ".asf", ".flac", ".m4a", ".m4b", ".mp2", ".mp3",
+    ".mpc", ".oga", ".ogg", ".opus", ".ra", ".wav", ".wave", ".wma", ".wv",
+    ".avi", ".m4v", ".mkv", ".mov", ".mp4", ".mpeg", ".mpg", ".ts", ".vob", ".webm", ".wmv",
+}
 
 MIDIAS_DIR.mkdir(parents=True, exist_ok=True)
 TRANSCRICOES_DIR.mkdir(parents=True, exist_ok=True)
