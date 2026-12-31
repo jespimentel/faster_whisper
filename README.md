@@ -8,6 +8,7 @@ fast_whisper/
 ├── transcricoes/    # .md gerados e erros.log (se houver falha)
 ├── models/medium/   # arquivos locais do modelo (config.json, model.bin, tokenizer.json, vocabulary.txt)
 ├── .gitignore
+├── formatar.py     # formata ou remove as marcações de tempo
 ├── main.py
 └── pyproject.toml
 ```
@@ -23,6 +24,18 @@ uv run main.py
 ```
 
 Cada arquivo gera `transcricoes/<nome>.md` com *flush* por segmento. Arquivos já transcritos são pulados automaticamente, e falhas por arquivo vão para `transcricoes/erros.log`.
+
+## Formatar ou limpar uma transcrição
+
+O `formatar.py` converte as marcações de tempo para minutos e segundos ou as remove:
+
+```powershell
+uv run formatar.py                                          # pergunta o caminho e o modo
+uv run formatar.py "transcricoes/arquivo.md" --modo tempo   # [59.99s -> 75.60s] vira [00:59 -> 01:15]
+uv run formatar.py "transcricoes/arquivo.md" --modo limpo   # remove as marcações
+```
+
+O original não é alterado: o resultado vai para `<nome>_tempo.md` ou `<nome>_limpo.md`, na mesma pasta. Use sempre a transcrição original como entrada, pois as marcações já convertidas para `MM:SS` não são reconhecidas.
 
 ## Extensões suportadas
 
