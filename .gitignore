@@ -1,0 +1,19 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Entradas, transcrições e logs locais
+midias/
+transcricoes/
+
+# Modelo local e ambiente virtual
+models/
+.venv/
+__pycache__/
