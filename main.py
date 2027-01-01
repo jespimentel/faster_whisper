@@ -7,8 +7,9 @@ from faster_whisper import WhisperModel
 os.environ["HF_HUB_OFFLINE"] = "1"
 
 BASE_DIR = Path(__file__).resolve().parent
-MIDIAS_DIR = BASE_DIR / "midias"
-TRANSCRICOES_DIR = BASE_DIR / "transcricoes"
+PASTA_TRABALHO = Path(r"C:\Users\pimentel\Desktop\meus_scripts")
+MIDIAS_DIR = PASTA_TRABALHO / "entrada"
+TRANSCRICOES_DIR = PASTA_TRABALHO / "saida"
 MODEL_PATH = BASE_DIR / "models" / "medium"
 LOG_ERROS = TRANSCRICOES_DIR / "erros.log"
 
