@@ -6,7 +6,7 @@
 fast_whisper/
 ├── models/medium/   # arquivos locais do modelo (config.json, model.bin, tokenizer.json, vocabulary.txt)
 ├── .gitignore
-├── formatar.py     # formata ou remove as marcações de tempo
+├── remover_tempos.py     # remove as marcações de tempo
 ├── main.py
 └── pyproject.toml
 ```
@@ -30,17 +30,18 @@ uv run main.py
 
 Cada arquivo gera `saida\<nome>.md` com *flush* por segmento. Arquivos já transcritos são pulados automaticamente, e falhas por arquivo vão para `saida\erros.log`.
 
-## Formatar ou limpar uma transcrição
+Durante a transcrição, o arquivo se chama `<nome>.md.parcial` e só vira `.md` ao terminar. Se for interrompida, é refeita do início na próxima execução. Mídias com o mesmo nome e extensões diferentes geram `<nome>.md` e `<nome>_<extensão>.md`.
 
-O `formatar.py` converte as marcações de tempo para minutos e segundos ou as remove:
+## Remover as marcações de tempo
+
+As transcrições já saem com o tempo em minutos e segundos (`[00:59 -> 01:15]`). Para gerar uma cópia sem as marcações:
 
 ```powershell
-uv run formatar.py                                          # pergunta o caminho e o modo
-uv run formatar.py "C:\Users\pimentel\Desktop\meus_scripts\saida\arquivo.md" --modo tempo   # [59.99s -> 75.60s] vira [00:59 -> 01:15]
-uv run formatar.py "C:\Users\pimentel\Desktop\meus_scripts\saida\arquivo.md" --modo limpo   # remove as marcações
+uv run remover_tempos.py                                                              # pergunta o caminho
+uv run remover_tempos.py "C:\Users\pimentel\Desktop\meus_scripts\saida\arquivo.md"
 ```
 
-O original não é alterado: o resultado vai para `<nome>_tempo.md` ou `<nome>_limpo.md`, na mesma pasta. Use sempre a transcrição original como entrada, pois as marcações já convertidas para `MM:SS` não são reconhecidas.
+O original não é alterado: o resultado vai para `<nome>_limpo.md`, na mesma pasta.
 
 ## Extensões suportadas
 
